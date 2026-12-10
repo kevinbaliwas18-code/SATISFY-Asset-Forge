@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,39 +10,173 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">S</span><span>SATISFY <b>ASSET FORGE</b><small>3D CREATION WORKSPACE</small></span></a>
-    <span class="status"><i></i> MVP WORKSPACE</span>
+    <a class="brand" href="#">
+      <span class="brand-mark">S</span>
+      <span>SATISFY <b>ASSET FORGE</b>
+        <small>AI 3D CREATION WORKSPACE</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <span class="status"><i></i> WORKSPACE READY</span>
+      <span class="version">v0.2.0</span>
+    </div>
   </header>
-  <main class="layout">
-    <section class="intro">
-      <p class="eyebrow">CREATE · PREVIEW · EXPORT</p>
-      <h1>Turn your ideas<br><span>into 3D assets.</span></h1>
-      <p class="sub">A tablet-friendly workspace for creating and preparing game-ready 3D assets.</p>
-    </section>
-    <section class="workspace">
-      <div class="panel controls">
-        <div class="panel-heading"><div><p class="eyebrow">01 / GENERATOR</p><h2>New asset</h2></div><span class="pill">AI CONNECTOR NEXT</span></div>
-        <label for="prompt">Describe your 3D asset</label>
-        <textarea id="prompt" rows="4" maxlength="700" placeholder="Example: A stylized wooden treasure chest, clean geometry, hand-painted texture..."></textarea>
-        <div class="field-row">
-          <div class="field"><label for="style">Visual style</label><select id="style"><option>Stylized</option><option>Low-poly</option><option>Realistic</option><option>Voxel</option></select></div>
-          <div class="field"><label for="format">Export format</label><select id="format"><option>GLB</option></select></div>
+
+  <main class="app-shell">
+    <aside class="sidebar">
+      <p class="eyebrow">CREATE</p>
+      <button class="nav-item active" data-tab="text">
+        <span>✦</span> Text to 3D
+      </button>
+      <button class="nav-item" data-tab="image">
+        <span>▧</span> Image to 3D
+      </button>
+      <div class="side-divider"></div>
+      <p class="eyebrow">WORKSPACE</p>
+      <div class="side-note">
+        <b>Asset workspace</b>
+        <small>Import, inspect and prepare your models.</small>
+      </div>
+      <div class="side-bottom">
+        <span class="online-dot"></span> Local preview mode
+      </div>
+    </aside>
+
+    <section class="main-content">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">SATISFY / GENERATION STUDIO</p>
+          <h1>Create 3D assets</h1>
+          <p class="muted">Describe an idea or import a model to start building.</p>
         </div>
-        <button id="generate" class="primary" type="button">AI generation connector coming next</button>
-        <p id="notice" class="notice" role="status">This build previews local GLB files. AI generation is not connected yet.</p>
-        <div class="separator"></div>
-        <p class="eyebrow">02 / IMPORT MODEL</p>
-        <label class="upload" for="model-file"><span class="upload-icon">＋</span><span><b>Choose a .glb or .gltf file</b><small>Preview it in the 3D viewport</small></span></label>
-        <input id="model-file" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden>
+        <span class="pill">AI CONNECTOR · NOT CONNECTED</span>
       </div>
-      <div class="panel viewer-panel">
-        <div class="panel-heading"><div><p class="eyebrow">03 / VIEWPORT</p><h2>3D Preview</h2></div><span id="model-status" class="pill">NO MODEL LOADED</span></div>
-        <div id="viewer" class="viewer"><div class="empty"><div class="cube">◇</div><b>Your 3D model appears here</b><small>Import a GLB file to begin previewing.</small></div></div>
-        <div class="viewer-footer"><span>Drag to orbit · Pinch to zoom</span><button id="reset-view" class="secondary" type="button">Reset view</button></div>
-      </div>
+
+      <section class="generator panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="text">✦ Text to 3D</button>
+          <button class="tab" data-tab="image">▧ Image to 3D</button>
+        </div>
+
+        <div id="text-panel" class="tab-panel">
+          <label for="prompt">Describe your 3D asset</label>
+          <textarea id="prompt" maxlength="1000" rows="3"
+            placeholder="Example: A stylized sci-fi supply crate, separate metal frame and wooden panels, game-ready geometry..."></textarea>
+          <div class="generator-footer">
+            <div class="field">
+              <label for="style">Style</label>
+              <select id="style">
+                <option>Stylized</option>
+                <option>Realistic</option>
+                <option>Low-poly</option>
+                <option>Voxel</option>
+              </select>
+            </div>
+            <button id="generate-text" class="primary" type="button">
+              ✦ Generate 3D →
+            </button>
+          </div>
+        </div>
+
+        <div id="image-panel" class="tab-panel" hidden>
+          <label for="image-file">Upload reference image</label>
+          <label class="image-drop" for="image-file">
+            <span class="upload-icon">＋</span>
+            <span>
+              <b>Choose an image</b>
+              <small>PNG, JPG or WEBP</small>
+            </span>
+          </label>
+          <input id="image-file" type="file"
+            accept="image/png,image/jpeg,image/webp" hidden>
+          <p id="image-name" class="muted tiny">No image selected.</p>
+          <button id="generate-image" class="primary" type="button">
+            Create 3D from image →
+          </button>
+        </div>
+
+        <p id="notice" class="notice" role="status">
+          AI generation is not connected yet. Import a GLB/GLTF model to use the 3D workspace.
+        </p>
+      </section>
+
+      <section class="editor-grid">
+        <div class="panel viewport-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">LIVE PREVIEW</p>
+              <h2>3D Viewport</h2>
+            </div>
+            <span id="model-status" class="pill">NO MODEL</span>
+          </div>
+
+          <div class="viewport-toolbar">
+            <div class="mode-switch">
+              <button class="mode active" data-mode="solid">Solid</button>
+              <button class="mode" data-mode="textured">Textured</button>
+              <button class="mode" data-mode="wireframe">Wireframe</button>
+            </div>
+            <label class="import-btn" for="model-file">＋ Import GLB</label>
+            <input id="model-file" type="file"
+              accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden>
+          </div>
+
+          <div id="viewer" class="viewer">
+            <div class="empty">
+              <div class="cube">◇</div>
+              <b>Your 3D model appears here</b>
+              <small>Import a .glb or .gltf file to inspect it.</small>
+            </div>
+          </div>
+
+          <div class="viewer-footer">
+            <span>Drag to orbit · Pinch / scroll to zoom · Right-drag to pan</span>
+            <button id="reset-view" class="secondary" type="button">
+              Reset view
+            </button>
+          </div>
+        </div>
+
+        <aside class="panel inspector">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">MODEL INSPECTOR</p>
+              <h2>Components</h2>
+            </div>
+            <span id="part-count" class="pill">0 PARTS</span>
+          </div>
+
+          <div id="component-list" class="component-list">
+            <div class="empty-list">
+              <span>▱</span>
+              <b>No model loaded</b>
+              <small>Import a model to see its object hierarchy.</small>
+            </div>
+          </div>
+
+          <div class="export-area">
+            <p class="eyebrow">MODULAR EXPORT</p>
+            <b>Export your asset</b>
+            <p class="muted tiny">
+              Master GLB and separate component files are planned for the next build.
+            </p>
+            <button id="export-master" class="export-btn" disabled>
+              ↓ Export Master GLB
+            </button>
+            <button id="export-parts" class="export-btn secondary-export" disabled>
+              Export selected component
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        SATISFY ASSET FORGE <span>·</span> v0.2.0
+        <span>·</span> Tablet-first 3D workspace
+      </footer>
     </section>
-    <footer>SATISFY ASSET FORGE <span>·</span> MVP 0.1.0 <span>·</span> Built for creators</footer>
   </main>
+
   <script type="module" src="./app.js"></script>
 </body>
 </html>
