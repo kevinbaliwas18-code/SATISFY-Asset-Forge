@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>SATISFY ASSET FORGE</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>SATISFY <b>ASSET FORGE</b><small>3D CREATION WORKSPACE</small></span></a>
+    <span class="status"><i></i> MVP WORKSPACE</span>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">CREATE · PREVIEW · EXPORT</p>
+      <h1>Turn your ideas<br><span>into 3D assets.</span></h1>
+      <p class="sub">A tablet-friendly workspace for creating and preparing game-ready 3D assets.</p>
+    </section>
+    <section class="workspace">
+      <div class="panel controls">
+        <div class="panel-heading"><div><p class="eyebrow">01 / GENERATOR</p><h2>New asset</h2></div><span class="pill">AI CONNECTOR NEXT</span></div>
+        <label for="prompt">Describe your 3D asset</label>
+        <textarea id="prompt" rows="4" maxlength="700" placeholder="Example: A stylized wooden treasure chest, clean geometry, hand-painted texture..."></textarea>
+        <div class="field-row">
+          <div class="field"><label for="style">Visual style</label><select id="style"><option>Stylized</option><option>Low-poly</option><option>Realistic</option><option>Voxel</option></select></div>
+          <div class="field"><label for="format">Export format</label><select id="format"><option>GLB</option></select></div>
+        </div>
+        <button id="generate" class="primary" type="button">AI generation connector coming next</button>
+        <p id="notice" class="notice" role="status">This build previews local GLB files. AI generation is not connected yet.</p>
+        <div class="separator"></div>
+        <p class="eyebrow">02 / IMPORT MODEL</p>
+        <label class="upload" for="model-file"><span class="upload-icon">＋</span><span><b>Choose a .glb or .gltf file</b><small>Preview it in the 3D viewport</small></span></label>
+        <input id="model-file" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden>
+      </div>
+      <div class="panel viewer-panel">
+        <div class="panel-heading"><div><p class="eyebrow">03 / VIEWPORT</p><h2>3D Preview</h2></div><span id="model-status" class="pill">NO MODEL LOADED</span></div>
+        <div id="viewer" class="viewer"><div class="empty"><div class="cube">◇</div><b>Your 3D model appears here</b><small>Import a GLB file to begin previewing.</small></div></div>
+        <div class="viewer-footer"><span>Drag to orbit · Pinch to zoom</span><button id="reset-view" class="secondary" type="button">Reset view</button></div>
+      </div>
+    </section>
+    <footer>SATISFY ASSET FORGE <span>·</span> MVP 0.1.0 <span>·</span> Built for creators</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
